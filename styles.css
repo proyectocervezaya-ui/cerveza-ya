@@ -49,11 +49,6 @@ th{background:#f6e7bb;font-size:.8rem;text-transform:uppercase;letter-spacing:.0
 .welcome h2{margin-bottom:8px}
 .welcome .role-tag{display:inline-block;margin:8px 0 16px;padding:4px 14px;background:var(--amber);border-radius:20px;font-weight:700;text-transform:capitalize}
 
-
-/* =====================================
-   PANEL DEL CLIENTE - CERVEZA YA
-===================================== */
-
 #cardCliente {
   width: min(1100px, 95%);
   margin: 25px auto;
@@ -283,11 +278,6 @@ th{background:#f6e7bb;font-size:.8rem;text-transform:uppercase;letter-spacing:.0
     flex-direction: column;
   }
 }
-
-
-/* =====================================
-   PANEL COMPLETO DEL REPARTIDOR
-===================================== */
 
 #cardRepartidor {
   width: min(1100px, 95%);

@@ -589,6 +589,7 @@ function confirmarPedido() {
 
     nombre: clienteActual.nombre,
     telefono: clienteActual.telefono || "",
+    direccion: direccion,
 
     productos: ids.map(id => {
       const producto = PRODUCTOS.find(

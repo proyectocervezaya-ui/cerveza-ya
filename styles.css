@@ -550,3 +550,62 @@ th{background:#f6e7bb;font-size:.8rem;text-transform:uppercase;letter-spacing:.0
 .stock-barra-relleno.critico{background:#cf5145}
 .stock-detalle{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px;color:#76634c}
 .stock-alerta.medio{color:#8a5a00;background:#fff2cc}
+
+
+/* DIRECCION DE ENTREGA DEL PEDIDO */
+.direccion-entrega {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 18px 0;
+  padding: 16px;
+  background: #fff8e6;
+  border: 1px solid #e6d6b0;
+  border-radius: 12px;
+}
+
+.direccion-entrega label {
+  color: #4a2f10;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.direccion-entrega input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid #c9ad79;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #2a1a08;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.direccion-entrega input:focus {
+  border-color: #e8a317;
+  box-shadow: 0 0 0 3px rgba(232, 163, 23, 0.18);
+}
+
+.direccion-entrega input::placeholder {
+  color: #999080;
+}
+
+.direccion-entrega small {
+  color: #806b4c;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* DIRECCION EN LAS TARJETAS DE PEDIDOS */
+.admin-pedido-card p,
+.pedido-repartidor-info p {
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+.admin-pedido-card p strong,
+.pedido-repartidor-info p strong {
+  color: #4a2f10;
+}

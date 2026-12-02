@@ -573,6 +573,15 @@ function confirmarPedido() {
     return;
   }
 
+    const direccion = $("#direccionPedido").value.trim();
+
+  if (direccion.length < 8) {
+    $("#mensajeCarrito").textContent =
+      "Escribe una direccion de entrega completa.";
+    $("#direccionPedido").focus();
+    return;
+  }
+
   const pedido = {
     id: "PED-" + Date.now(),
 

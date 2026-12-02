@@ -1023,11 +1023,16 @@ function crearTarjetaRepartidor(pedido, tipo) {
         <span class="estado-repartidor estado-${tipo}">${estadoTexto}</span>
       </div>
       <p><strong>Cliente:</strong> ${escaparHTML(pedido.nombre || "Sin nombre")}</p>
-      ${pedido.telefono
-        ? `<p><strong>Teléfono:</strong> ${escaparHTML(pedido.telefono)}</p>`
-        : ""}
-      <p><strong>Fecha del pedido:</strong> ${escaparHTML(pedido.fecha || "No registrada")}</p>
-      <p><strong>Productos:</strong></p>
+
+<p><strong>Direccion de entrega:</strong> ${escaparHTML(pedido.direccion || "No registrada")}</p>
+
+${pedido.telefono
+  ? `<p><strong>Teléfono:</strong> ${escaparHTML(pedido.telefono)}</p>`
+  : ""}
+
+<p><strong>Fecha del pedido:</strong> ${escaparHTML(pedido.fecha || "No registrada")}</p>
+
+<p><strong>Productos:</strong></p>
       <ul>${productos || "<li>Sin detalle de productos</li>"}</ul>
       <p><strong>Total:</strong> ${dinero(Number(pedido.total) || 0)}</p>
       ${pedido.fechaAceptado && tipo !== "pendiente"

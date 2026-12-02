@@ -350,27 +350,69 @@
           <button type="button" class="role-nav-btn" data-cliente-section="pedidos"><span>📦</span> Mis pedidos</button>
           <button type="button" class="role-nav-btn" data-cliente-section="chat"><span>💬</span> Chat con repartidor</button>
         </nav>
-        <main class="role-content">
-          <section class="role-page active" id="clientePage-catalogo">
-            <div class="seccion-titulo"><h2>🍻 Nuestro catálogo</h2><span>Productos disponibles</span></div>
-            <div id="catalogoProductos" class="productos-grid"></div>
-          </section>
-          <section class="role-page" id="clientePage-carrito" hidden>
-            <div class="cliente-layout">
-              <aside class="carrito">
-                <h2>🛒 Mi carrito</h2>
-                <div id="carritoProductos"><p class="carrito-vacio">Tu carrito está vacío.</p></div>
-                <div class="carrito-resumen">
-                  <div><span>Subtotal</span><strong id="carritoSubtotal">$0</strong></div>
-                  <div><span>Domicilio</span><strong id="carritoDomicilio">$0</strong></div>
-                  <div class="total"><span>Total</span><strong id="carritoTotal">$0</strong></div>
-                  <button class="btn" id="btnConfirmarPedido" type="button">Confirmar pedido</button>
-                  <p class="carrito-ayuda" id="mensajeCarrito">Los pedidos son demostrativos.</p>
-                </div>
-              </aside>
-            </div>
-          </section>
-          <section class="role-page" id="clientePage-pedidos" hidden>
+<main class="role-content">
+  <section class="role-page active" id="clientePage-catalogo">
+    <div class="seccion-titulo">
+      <h2>🍻 Nuestro catálogo</h2>
+      <span>Productos disponibles</span>
+    </div>
+    <div id="catalogoProductos" class="productos-grid"></div>
+  </section>
+
+  <section class="role-page" id="clientePage-carrito" hidden>
+    <div class="cliente-layout">
+      <aside class="carrito">
+        <h2>🛒 Mi carrito</h2>
+
+        <div id="carritoProductos">
+          <p class="carrito-vacio">Tu carrito está vacío.</p>
+        </div>
+
+        <div class="carrito-resumen">
+
+          <!-- NUEVO CAMPO DE DIRECCION -->
+          <div class="direccion-entrega">
+            <label for="direccionPedido">Direccion de entrega</label>
+            <input
+              type="text"
+              id="direccionPedido"
+              placeholder="Ej: Calle 10 # 20-30, barrio y apartamento"
+              autocomplete="street-address"
+              required
+            >
+            <small>
+              Escribe la direccion completa donde recibiras el pedido.
+            </small>
+          </div>
+          <!-- FIN DEL CAMPO -->
+
+          <div>
+            <span>Subtotal</span>
+            <strong id="carritoSubtotal">$0</strong>
+          </div>
+
+          <div>
+            <span>Domicilio</span>
+            <strong id="carritoDomicilio">$0</strong>
+          </div>
+
+          <div class="total">
+            <span>Total</span>
+            <strong id="carritoTotal">$0</strong>
+          </div>
+
+          <button class="btn" id="btnConfirmarPedido" type="button">
+            Confirmar pedido
+          </button>
+
+          <p class="carrito-ayuda" id="mensajeCarrito">
+            Los pedidos son demostrativos.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </section>          
+  <section class="role-page" id="clientePage-pedidos" hidden>
             <div class="admin-page-heading"><h2>📦 Mis pedidos</h2><p>Consulta el estado y el historial de tus compras.</p></div>
             <div id="listaPedidos"><p class="carrito-vacio">Todavía no tienes pedidos.</p></div>
           </section>

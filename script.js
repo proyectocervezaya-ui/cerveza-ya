@@ -630,9 +630,11 @@ function confirmarPedido() {
     JSON.stringify(pedidos)
   );
 
-  carrito = {};
+ carrito = {};
 
   guardarCarrito();
+
+  $("#direccionPedido").value = "";
 
   renderCarrito();
   renderPedidos();

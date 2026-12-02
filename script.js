@@ -573,6 +573,15 @@ function confirmarPedido() {
     return;
   }
 
+    const direccion = $("#direccionPedido").value.trim();
+
+  if (direccion.length < 8) {
+    $("#mensajeCarrito").textContent =
+      "Escribe una direccion de entrega completa.";
+    $("#direccionPedido").focus();
+    return;
+  }
+
   const pedido = {
     id: "PED-" + Date.now(),
 
@@ -580,6 +589,7 @@ function confirmarPedido() {
 
     nombre: clienteActual.nombre,
     telefono: clienteActual.telefono || "",
+    direccion: direccion,
 
     productos: ids.map(id => {
       const producto = PRODUCTOS.find(
@@ -620,9 +630,11 @@ function confirmarPedido() {
     JSON.stringify(pedidos)
   );
 
-  carrito = {};
+ carrito = {};
 
   guardarCarrito();
+
+  $("#direccionPedido").value = "";
 
   renderCarrito();
   renderPedidos();
@@ -1011,11 +1023,16 @@ function crearTarjetaRepartidor(pedido, tipo) {
         <span class="estado-repartidor estado-${tipo}">${estadoTexto}</span>
       </div>
       <p><strong>Cliente:</strong> ${escaparHTML(pedido.nombre || "Sin nombre")}</p>
-      ${pedido.telefono
-        ? `<p><strong>Teléfono:</strong> ${escaparHTML(pedido.telefono)}</p>`
-        : ""}
-      <p><strong>Fecha del pedido:</strong> ${escaparHTML(pedido.fecha || "No registrada")}</p>
-      <p><strong>Productos:</strong></p>
+
+<p><strong>Direccion de entrega:</strong> ${escaparHTML(pedido.direccion || "No registrada")}</p>
+
+${pedido.telefono
+  ? `<p><strong>Teléfono:</strong> ${escaparHTML(pedido.telefono)}</p>`
+  : ""}
+
+<p><strong>Fecha del pedido:</strong> ${escaparHTML(pedido.fecha || "No registrada")}</p>
+
+<p><strong>Productos:</strong></p>
       <ul>${productos || "<li>Sin detalle de productos</li>"}</ul>
       <p><strong>Total:</strong> ${dinero(Number(pedido.total) || 0)}</p>
       ${pedido.fechaAceptado && tipo !== "pendiente"
@@ -1154,9 +1171,49 @@ function recibirAbastecimiento(id) {
   renderInventarioAdmin(); renderStockAdmin(); renderAbastecimientosAdmin(); renderCatalogo(); actualizarResumenAdmin(); note("#msgAbastecimiento", "Abastecimiento recibido y stock actualizado.", "ok");
 }
 function renderPedidosAdmin() {
-  const cont = $("#adminPedidos"); if (!cont) return; const pedidos = obtenerTodosLosPedidos().slice().reverse(); cont.innerHTML = "";
-  if (!pedidos.length) { cont.innerHTML = '<p class="carrito-vacio">Aún no hay pedidos de clientes.</p>'; return; }
-  pedidos.forEach(p => { const div = document.createElement("article"); div.className = "admin-pedido-card"; const detalle = (p.productos || []).map(x => `${escaparHTML(x.nombre)} × ${Number(x.cantidad) || 0}`).join(", "); div.innerHTML = `<div class="admin-pedido-cabecera"><strong>${escaparHTML(p.id)}</strong><span class="badge">${escaparHTML(p.estado)}</span></div><p><strong>Cliente:</strong> ${escaparHTML(p.nombre || "Sin nombre")} · CC ${escaparHTML(p.cliente || "-")}</p><p><strong>Teléfono:</strong> ${escaparHTML(p.telefono || "No registrado")}</p><p><strong>Fecha y hora:</strong> ${escaparHTML(p.fecha || "-")} ${escaparHTML(p.hora || "")}</p><p><strong>Productos:</strong> ${detalle || "Sin detalle"}</p><p><strong>Total:</strong> ${dinero(Number(p.total) || 0)}</p><p><strong>Repartidor:</strong> ${escaparHTML(p.repartidor || "Aún sin asignar")}</p>`; cont.appendChild(div); });
+  const cont = $("#adminPedidos");
+  if (!cont) return;
+
+  const pedidos = obtenerTodosLosPedidos().slice().reverse();
+  cont.innerHTML = "";
+
+  if (!pedidos.length) {
+    cont.innerHTML = '<p class="carrito-vacio">Aún no hay pedidos de clientes.</p>';
+    return;
+  }
+
+  pedidos.forEach(p => {
+    const div = document.createElement("article");
+    div.className = "admin-pedido-card";
+
+    const detalle = (p.productos || [])
+      .map(x => `${escaparHTML(x.nombre)} × ${Number(x.cantidad) || 0}`)
+      .join(", ");
+
+    div.innerHTML = `
+      <div class="admin-pedido-cabecera">
+        <strong>${escaparHTML(p.id)}</strong>
+        <span class="badge">${escaparHTML(p.estado)}</span>
+      </div>
+
+      <p><strong>Cliente:</strong> ${escaparHTML(p.nombre || "Sin nombre")} · CC ${escaparHTML(p.cliente || "-")}</p>
+
+      <p><strong>Teléfono:</strong> ${escaparHTML(p.telefono || "No registrado")}</p>
+
+      <p><strong>Direccion de entrega:</strong> ${escaparHTML(p.direccion || "No registrada")}</p>
+
+      <p><strong>Fecha y hora:</strong> ${escaparHTML(p.fecha || "-")} ${escaparHTML(p.hora || "")}</p>
+
+      <p><strong>Productos:</strong> ${detalle || "Sin detalle"}</p>
+
+      <p><strong>Total:</strong> ${dinero(Number(p.total) || 0)}</p>
+
+      <p><strong>Repartidor:</strong> ${escaparHTML(p.repartidor || "Aún sin asignar")}</p>
+    `;
+
+    cont.appendChild(div);
+  });
+
   actualizarResumenAdmin();
 }
 

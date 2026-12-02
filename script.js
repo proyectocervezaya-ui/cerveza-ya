@@ -7,8 +7,6 @@ const ADMIN_PASS = "admin123";
 
 const DOMICILIO = 5000;
 
-/* ---------- PRODUCTOS ---------- */
-
 const PRODUCTOS = [
   {
     id: 1,
@@ -44,14 +42,10 @@ const PRODUCTOS = [
   }
 ];
 
-/* ---------- VARIABLES ---------- */
-
 let carrito = {};
 let clienteActual = null;
 let vendedorActual = null;
 let filtro = "pendiente";
-
-/* ---------- FUNCIONES GENERALES ---------- */
 
 const $ = selector => document.querySelector(selector);
 
@@ -112,8 +106,6 @@ const note = (selector, texto, tipo) => {
   mensaje.className = "msg show " + tipo;
 };
 
-/* ---------- PEDIDOS COMPARTIDOS ---------- */
-
 function obtenerTodosLosPedidos() {
   try {
     const pedidos = JSON.parse(localStorage.getItem(KEY_PEDIDOS) || "[]");
@@ -154,8 +146,6 @@ function guardarChats(chats) { localStorage.setItem(KEY_CHATS, JSON.stringify(ch
 function claveChat(pedidoId) { return String(pedidoId); }
 function horaActual() { return new Date().toLocaleString("es-CO"); }
 
-/* ---------- CONTRASEÑAS ---------- */
-
 async function hash(texto) {
   if (window.crypto && window.crypto.subtle) {
     const buffer = await crypto.subtle.digest(
@@ -179,20 +169,12 @@ async function hash(texto) {
   return "demo-" + (resultado >>> 0).toString(16);
 }
 
-/* =========================================
-   NAVEGACIÓN ENTRE VISTAS
-========================================= */
-
 document.querySelectorAll("[data-go]").forEach(boton => {
   boton.addEventListener("click", evento => {
     evento.preventDefault();
     show(boton.dataset.go);
   });
 });
-
-/* =========================================
-   REGISTRO DE USUARIOS
-========================================= */
 
 $("#formReg").addEventListener("submit", async evento => {
   evento.preventDefault();
@@ -288,10 +270,6 @@ $("#formReg").addEventListener("submit", async evento => {
   );
 });
 
-/* =========================================
-   INICIO DE SESIÓN
-========================================= */
-
 $("#formLogin").addEventListener("submit", async evento => {
   evento.preventDefault();
 
@@ -337,10 +315,6 @@ $("#formLogin").addEventListener("submit", async evento => {
   openWelcome(usuario);
 });
 
-/* =========================================
-   BIENVENIDA Y REDIRECCIÓN POR ROL
-========================================= */
-
 function openWelcome(usuario) {
 
   if (usuario.rol === "cliente") {
@@ -364,12 +338,6 @@ function openWelcome(usuario) {
 
   show("vWelcome");
 }
-
-/* =========================================
-   PANEL DEL CLIENTE
-========================================= */
-
-/* Obtener carrito del cliente */
 
 function obtenerCarrito() {
   try {
@@ -410,8 +378,6 @@ function obtenerPedidos() {
   }
 }
 
-/* Abrir panel del cliente */
-
 function openCliente(usuario) {
   clienteActual = usuario;
   carrito = obtenerCarrito();
@@ -431,8 +397,6 @@ function openCliente(usuario) {
   renderChatCliente();
   mostrarSeccionCliente("catalogo");
 }
-
-/* Mostrar catálogo */
 
 function renderCatalogo() {
   const contenedor = $("#catalogoProductos");
@@ -493,8 +457,6 @@ function agregarAlCarrito(id) {
   renderCarrito();
 }
 
-/* Cambiar cantidad */
-
 function cambiarCantidad(id, cambio) {
   if (!carrito[id]) return;
 
@@ -507,8 +469,6 @@ function cambiarCantidad(id, cambio) {
   guardarCarrito();
   renderCarrito();
 }
-
-/* Mostrar carrito */
 
 function renderCarrito() {
   const contenedor = $("#carritoProductos");
@@ -584,8 +544,6 @@ function renderCarrito() {
 
   $("#btnConfirmarPedido").disabled = subtotal === 0;
 }
-
-/* Confirmar pedido */
 
 function confirmarPedido() {
   const ids = Object.keys(carrito);
@@ -677,8 +635,6 @@ function confirmarPedido() {
   alert("¡Pedido creado! Número: " + pedido.id);
 }
 
-/* Mostrar historial de pedidos */
-
 function renderPedidos() {
   const contenedor = $("#listaPedidos");
 
@@ -726,8 +682,6 @@ function renderPedidos() {
   });
 }
 
-/* Botones del cliente */
-
 $("#btnConfirmarPedido").addEventListener(
   "click",
   confirmarPedido
@@ -737,10 +691,6 @@ $("#btnSalirCliente").addEventListener(
   "click",
   salir
 );
-
-/* =========================================
-   PANEL DEL ADMINISTRADOR
-========================================= */
 
 function openAdmin() {
   $("#cardMain").style.display = "none";
@@ -787,8 +737,6 @@ function actualizarResumenAdmin() {
   if ($("#resumenAbastecimiento")) $("#resumenAbastecimiento").textContent = abastecimientos;
   if ($("#menuSolicitudesCount")) $("#menuSolicitudesCount").textContent = pendientes;
 }
-
-/* Mostrar usuarios */
 
 function renderTabla() {
   const usuarios = getUsers().filter(
@@ -874,8 +822,6 @@ function renderTabla() {
   });
 }
 
-/* Crear botones de administración */
-
 function btn(texto, clase, funcion) {
   const boton = document.createElement("button");
 
@@ -886,8 +832,6 @@ function btn(texto, clase, funcion) {
 
   return boton;
 }
-
-/* Aprobar o rechazar usuarios */
 
 function cambiar(cedula, estado) {
   const usuarios = getUsers();
@@ -912,8 +856,6 @@ function cambiar(cedula, estado) {
   );
 }
 
-/* Eliminar usuarios */
-
 function eliminar(cedula) {
   if (!confirm("¿Eliminar esta cuenta definitivamente?")) {
     return;
@@ -933,8 +875,6 @@ function eliminar(cedula) {
   );
 }
 
-/* Filtros del administrador */
-
 $("#tabs").addEventListener("click", evento => {
   if (evento.target.tagName !== "BUTTON") return;
 
@@ -946,10 +886,6 @@ $("#tabs").addEventListener("click", evento => {
 
   renderTabla();
 });
-
-/* =========================================
-   PANEL DEL REPARTIDOR
-========================================= */
 
 let repartidorActual = null;
 
@@ -969,11 +905,6 @@ function openRepartidor(usuario) {
   mostrarSeccionRepartidor("resumen");
 }
 
-/*
-  Los pedidos nuevos del cliente tienen estado "Pendiente".
-  También aceptamos "Listo para entrega" por compatibilidad
-  con el flujo anterior del vendedor.
-*/
 function renderPedidosRepartidor() {
   const pedidos = obtenerTodosLosPedidos();
 
@@ -1172,9 +1103,6 @@ function marcarPedidoEntregado(idPedido) {
 
 $("#btnSalirRepartidor").addEventListener("click", salir);
 
-/* =========================================
-   INVENTARIO, ABASTECIMIENTO Y SEGUIMIENTO ADMIN
-========================================= */
 function renderInventarioAdmin() {
   const cont = $("#adminInventario"); if (!cont) return;
   const stock = obtenerStock(); cont.innerHTML = "";
@@ -1232,9 +1160,6 @@ function renderPedidosAdmin() {
   actualizarResumenAdmin();
 }
 
-/* =========================================
-   CHAT LOCAL ENTRE CLIENTE, ADMIN Y REPARTIDOR
-========================================= */
 function obtenerMensajes(pedidoId) { const chats = obtenerChats(); return chats[claveChat(pedidoId)] || []; }
 function agregarMensaje(pedidoId, emisor, nombre, texto) { const chats = obtenerChats(); const key = claveChat(pedidoId); chats[key] = chats[key] || []; chats[key].push({ emisor, nombre, texto, fecha: horaActual() }); guardarChats(chats); }
 function pintarMensajes(pedidoId, contenedor, emisorPropio) {
@@ -1298,10 +1223,6 @@ document.querySelectorAll("#cardRepartidor [data-repartidor-section]").forEach(b
   boton.addEventListener("click", () => mostrarSeccionRepartidor(boton.dataset.repartidorSection));
 });
 
-/* =========================================
-   CERRAR SESIÓN
-========================================= */
-
 function salir() {
 
   sessionStorage.removeItem("sesion");
@@ -1337,10 +1258,6 @@ window.addEventListener("storage", evento => {
     }
   }
 });
-
-/* =========================================
-   RESTAURAR SESIÓN AL RECARGAR
-========================================= */
 
 (function restaurarSesion() {
   const sesion = sessionStorage.getItem("sesion");

@@ -1252,7 +1252,6 @@ function renderChatCliente() {
 }
 $("#formChatCliente")?.addEventListener("submit", e => { e.preventDefault(); const pedido = e.currentTarget.dataset.pedido; const texto = $("#textoChatCliente").value.trim(); if (!pedido || !texto) return; agregarMensaje(pedido, "cliente", clienteActual?.nombre || "Cliente", texto); $("#textoChatCliente").value = ""; pintarMensajes(pedido, $("#chatClienteMensajes"), "cliente"); });
 
-/* Menús de navegación para cliente y repartidor */
 function mostrarSeccionCliente(seccion) {
   document.querySelectorAll("#cardCliente .role-page").forEach(pagina => {
     const activa = pagina.id === "clientePage-" + seccion;
@@ -1300,12 +1299,9 @@ function salir() {
   show("vLogin");
 }
 
-/* Botones de cerrar sesión */
-
 $("#btnSalir1").addEventListener("click", salir);
 $("#btnSalir2").addEventListener("click", salir);
 
-/* Actualización entre pestañas del mismo navegador (prototipo local) */
 window.addEventListener("storage", evento => {
   if ([KEY_PEDIDOS, KEY_STOCK, KEY_ABASTECIMIENTO, KEY_CHATS, KEY].includes(evento.key)) {
     if (clienteActual) { renderCatalogo(); renderPedidos(); renderChatCliente(); }
